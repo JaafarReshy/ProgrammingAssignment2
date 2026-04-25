@@ -1,15 +1,37 @@
-## Put comments here that give an overall description of what your
-## functions do
+## When you define a matrix, call the function "makeCacheMatrix" and assign its result
+## in a new variable. Then if you want to calculate the inverse of that matrix, call
+## the function "cacheSolve" using the new variable. If you want the inverse again you
+## can use the same function but it won't be recalculated but it retrieved from cache
 
-## Write a short comment describing this function
+## This function basically sets and gets both the value of the matrix and its inverse
 
 makeCacheMatrix <- function(x = matrix()) {
-
+  i <- NULL
+  set <- function(y) {
+    x <<- y
+    i <<- NULL
+  }
+  get <- function() x
+  setinverse <- function(solve) i <<- solve
+  getinverse <- function() i
+  list(set = set, get = get,
+       setinverse = setinverse,
+       getinverse = getinverse)
 }
 
 
-## Write a short comment describing this function
+## This function mainly checks if the inverse of a specific matrix already has been
+## calculated or if not, it computes the inverse and set the value of it in cache for
+## later retrieval 
 
 cacheSolve <- function(x, ...) {
-        ## Return a matrix that is the inverse of 'x'
+  i <- x$getinverse()
+  if (!is.null(i)) {
+    message('Retrieving cached inverse')
+    return(i)
+  }
+  Mat <- x$get()
+  i <- solve(Mat,)
+  x$setinverse(i)
+  i
 }
